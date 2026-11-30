@@ -1,4 +1,4 @@
-<h1><?php  var_dump($users); ?></h1>
+<h2><?php var_dump($users[1]); ?></h2>
 <main class="main">
     <div class="container">
         <div class="users">
@@ -111,53 +111,75 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <?php foreach ($users as $user): ?>
                                 <tr class="users-row">
-                                    <td class="users-cell users-cell-id">1</td>
+                                    <td class="users-cell users-cell-id"><?php echo espaceHtml($user['id']); ?></td>
                                     <td class="users-cell">
                                         <div class="users-user">
-                                            <div class="users-avatar users-avatar-2" aria-hidden="true">A</div>
+                                            <div class="users-avatar users-avatar-2" aria-hidden="true">
+                                                <?php echo espaceHtml(mb_strtoupper(mb_substr($user['username'], 0, 1))); ?>
+                                            </div>
                                             <div class="users-user-text">
                                                 <span class="users-name">
                                                     admin
                                                     <span class="users-self-tag">To Ty</span>
                                                 </span>
-                                                <span class="users-email">admin@example.com</span>
+                                                <span
+                                                    class="users-email"><?php echo espaceHtml($user['email']); ?></span>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="users-cell">
+                                        <?php if ($user['role'] === 'admin'): ?>
                                         <span class="users-badge users-badge-admin">
                                             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Administrator
                                         </span>
+                                        <?php else: ?>
+                                        <span class="users-badge users-badge-user">Użytkownik</span>
+                                        <?php  endif;?>
                                     </td>
                                     <td class="users-cell users-cell-number">14</td>
-                                    <td class="users-cell users-cell-date">12.03.2026</td>
+                                    <td class="users-cell users-cell-date">
+                                        <?php echo espaceHtml($user['created_at']); ?>
+                                    </td>
                                     <td class="users-cell">
+                                        <?php if ((int) $user['is_blocked'] === 0): ?>
                                         <span class="users-badge users-badge-active">
                                             <span class="users-badge-dot" aria-hidden="true"></span> Aktywny
                                         </span>
+                                        <?php else: ?>
+                                        <span class="users-badge users-badge-blocked">
+                                            <span class="users-badge-dot" aria-hidden="true"></span> Zablokowany
+                                        </span>
+                                        <?php endif; ?>
                                     </td>
                                     <td class="users-cell">
                                         <div class="users-actions">
                                             <button class="users-action users-action-edit" type="button" data-edit-user
-                                                aria-haspopup="dialog" aria-label="Edytuj użytkownika admin" data-id="1"
-                                                data-username="admin" data-email="admin@example.com" data-role="admin"
-                                                data-status="active" data-self="1">
+                                                aria-haspopup="dialog"
+                                                aria-label="Edytuj użytkownika <?php echo espaceHtml($user['username']); ?>"
+                                                data-id="<?php echo espaceHtml($user['id']); ?>"
+                                                data-username="<?php echo espaceHtml($user['username']); ?>"
+                                                data-email="<?php echo espaceHtml($user['email']); ?>"
+                                                data-role="<?php echo espaceHtml($user['role']); ?>"
+                                                data-status="<?php echo espaceHtml((int) $user['is_blocked'] === 0 ? 'active' : 'blocked'); ?>"
+                                                data-self="<?php echo espaceHtml($user['id']); ?>">
                                                 Edytuj
                                             </button>
 
                                             <form method="POST" action="index.php?route=admin/users/delete">
                                                 <input type="hidden" name="id" value="1" />
                                                 <button class="users-action users-action-delete" type="submit"
-                                                    aria-label="Usuń użytkownika admin" disabled
-                                                    title="Nie możesz usunąć własnego konta">
+                                                    aria-label="Usuń użytkownika <?php echo espaceHtml($user['username']); ?>"
+                                                    disabled title="Nie możesz usunąć własnego konta">
                                                     Usuń
                                                 </button>
                                             </form>
                                         </div>
                                     </td>
                                 </tr>
-                                <tr class="users-row">
+                                <?php endforeach; ?>
+                                <!-- <tr class="users-row">
                                     <td class="users-cell users-cell-id">2</td>
                                     <td class="users-cell">
                                         <div class="users-user">
@@ -197,48 +219,7 @@
                                             </form>
                                         </div>
                                     </td>
-                                </tr>
-                                <tr class="users-row">
-                                    <td class="users-cell users-cell-id">5</td>
-                                    <td class="users-cell">
-                                        <div class="users-user">
-                                            <div class="users-avatar users-avatar-1" aria-hidden="true">P</div>
-                                            <div class="users-user-text">
-                                                <span class="users-name">piotr.w</span>
-                                                <span class="users-email">piotr.w@example.com</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="users-cell">
-                                        <span class="users-badge users-badge-user">Użytkownik</span>
-                                    </td>
-                                    <td class="users-cell users-cell-number">0</td>
-                                    <td class="users-cell users-cell-date">21.06.2026</td>
-                                    <td class="users-cell">
-                                        <span class="users-badge users-badge-blocked">
-                                            <span class="users-badge-dot" aria-hidden="true"></span> Zablokowany
-                                        </span>
-                                    </td>
-                                    <td class="users-cell">
-                                        <div class="users-actions">
-                                            <button class="users-action users-action-edit" type="button" data-edit-user
-                                                aria-haspopup="dialog" aria-label="Edytuj użytkownika piotr.w"
-                                                data-id="5" data-username="piotr.w" data-email="piotr.w@example.com"
-                                                data-role="user" data-status="blocked" data-self="0">
-                                                Edytuj
-                                            </button>
-
-                                            <form method="POST" action="index.php?route=admin/users/delete">
-                                                <input type="hidden" name="id" value="5" />
-                                                <button class="users-action users-action-delete" type="submit"
-                                                    aria-label="Usuń użytkownika piotr.w">
-                                                    Usuń
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-
+                                </tr> -->
                             </tbody>
                         </table>
                     </div>
