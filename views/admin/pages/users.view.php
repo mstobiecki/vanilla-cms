@@ -1,3 +1,4 @@
+<h1><?php  var_dump($users); ?></h1>
 <main class="main">
     <div class="container">
         <div class="users">
@@ -19,7 +20,7 @@
                             <i class="fa-solid fa-users" aria-hidden="true"></i>
                         </div>
                         <div class="users-stat-text">
-                            <span class="users-stat-number">28</span>
+                            <span class="users-stat-number"><?php echo espaceHtml($countUsers); ?></span>
                             <span class="users-stat-label">Wszyscy użytkownicy</span>
                         </div>
                     </li>
@@ -28,7 +29,7 @@
                             <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
                         </div>
                         <div class="users-stat-text">
-                            <span class="users-stat-number">2</span>
+                            <span class="users-stat-number"><?php echo espaceHtml($countAdministrators); ?></span>
                             <span class="users-stat-label">Administratorzy</span>
                         </div>
                     </li>
@@ -37,7 +38,7 @@
                             <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
                         </div>
                         <div class="users-stat-text">
-                            <span class="users-stat-number">5</span>
+                            <span class="users-stat-number"><?php echo espaceHtml($countNewUsersThisMonth); ?></span>
                             <span class="users-stat-label">Nowi w tym miesiącu</span>
                         </div>
                     </li>
@@ -46,7 +47,7 @@
                             <i class="fa-solid fa-user-slash" aria-hidden="true"></i>
                         </div>
                         <div class="users-stat-text">
-                            <span class="users-stat-number">1</span>
+                            <span class="users-stat-number"><?php echo espaceHtml($countBlockedUsers); ?></span>
                             <span class="users-stat-label">Zablokowani</span>
                         </div>
                     </li>
